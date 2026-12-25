@@ -6,7 +6,7 @@
 <title>ADM maior — Seven Drinks (prévia demonstrativa)</title>
 <meta name="description" content="Prévia demonstrativa clicável do ADM maior: lojas, mensalidades, pausa por falta de pagamento, atualizações, diagnóstico e implantação, com dados fictícios.">
 <meta name="theme-color" content="#ffc400">
-<meta name="generator" content="Seven Drinks Delivery sistema v2.6.0 atualizado em 25/12/2026">
+<meta name="generator" content="Seven Drinks Delivery sistema v2.7.0 atualizado em 25/12/2026">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -236,6 +236,8 @@ img{max-width:100%}
 .cat-card small{color:var(--dim)}
 .empty{margin-top:1.2rem;text-align:center;color:var(--dim);padding:2.2rem 1rem}
 .store-foot{margin-top:3rem;border-top:1px solid var(--border);padding:1.6rem 0 2rem;text-align:center}
+.rental-foot-btn{margin-top:1.25rem;display:inline-flex;align-items:center;gap:.5rem;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:99px;padding:.65rem 1rem;font-size:.82rem;font-weight:700;line-height:1.35;color:var(--text);text-decoration:none;box-shadow:var(--shadow)}
+.rental-foot-btn svg{flex:none;color:var(--wadark)}
 .store-foot .fd{font-size:1.6rem;font-weight:700;text-transform:uppercase;line-height:1}
 
 /* chat do assistente */
@@ -382,8 +384,8 @@ body.adm .version-foot,body.super .version-foot{padding-bottom:2.2rem}
 </style>
 </head>
 <body class="super">
-<div class="ribbon"><span class="ribbon-dot"></span><span><strong>Prévia demonstrativa</strong> · ADM maior · sistema v2.6.0 · atualizado em 25/12/2026 · dados fictícios, nada aqui é pedido real</span></div><div id="app"></div>
-<p class="version-foot">Seven Drinks Delivery · sistema v2.6.0 · atualizado em 25/12/2026 · prévia demonstrativa com dados fictícios</p>
+<div class="ribbon"><span class="ribbon-dot"></span><span><strong>Prévia demonstrativa</strong> · ADM maior · sistema v2.7.0 · atualizado em 25/12/2026 · dados fictícios, nada aqui é pedido real</span></div><div id="app"></div>
+<p class="version-foot">Seven Drinks Delivery · sistema v2.7.0 · atualizado em 25/12/2026 · prévia demonstrativa com dados fictícios</p>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 function brl(c){return 'R$ '+(c/100).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
@@ -428,10 +430,130 @@ function qrSvg(seed){
   return '<svg viewBox="0 0 200 200" fill="#111" role="img" aria-label="QR Code de exemplo">'+out+eye(0,0)+eye(144,0)+eye(0,144)+'</svg>';
 }
 
+window.__RENTAL_STORAGE_KEY="seven-drinks-preview-rental-super";
+
+var rentalDefaults={
+  text:'Quer um catálogo assim pra sua loja? Falar com a Seven Drinks',
+  whatsapp:'',
+  url:'',
+  message:'Olá! Vi o catálogo da {loja} e quero saber como alugar um sistema assim pra minha loja.'
+};
+var rentalContact={
+  text:rentalDefaults.text,
+  whatsapp:rentalDefaults.whatsapp,
+  url:rentalDefaults.url,
+  message:rentalDefaults.message
+};
+try{
+  var rentalSaved=JSON.parse(window.localStorage.getItem(window.__RENTAL_STORAGE_KEY)||'null');
+  if(rentalSaved&&typeof rentalSaved==='object'){
+    if(typeof rentalSaved.text==='string')rentalContact.text=rentalSaved.text;
+    if(typeof rentalSaved.whatsapp==='string')rentalContact.whatsapp=rentalSaved.whatsapp;
+    if(typeof rentalSaved.url==='string')rentalContact.url=rentalSaved.url;
+    if(typeof rentalSaved.message==='string')rentalContact.message=rentalSaved.message;
+  }
+}catch(e){}
+function rentalWhatsappDigits(value){
+  var digits=String(value||'').replace(/\D/g,'');
+  if(digits.length===10||digits.length===11)digits='55'+digits;
+  return digits;
+}
+function rentalDestination(){
+  if(rentalContact.url)return rentalContact.url;
+  var digits=rentalWhatsappDigits(rentalContact.whatsapp);
+  if(!digits)return '';
+  var message=rentalContact.message.split('{loja}').join('Seven Drinks Delivery');
+  return 'https://wa.me/'+digits+'?text='+encodeURIComponent(message);
+}
+function rentalPreviewHtml(enabled,disabledText){
+  if(!enabled){
+    return '<p style="text-align:center;margin-top:.8rem"><span class="pill pill-warn">'+esc(disabledText)+'</span></p>';
+  }
+  var destination=rentalDestination();
+  var inner=ic('chat',16)+'<span>'+esc(rentalContact.text)+'</span>'+ic('chevR',15);
+  return '<p style="text-align:center;margin-top:.8rem">'
+    +(destination
+      ? '<a class="rental-foot-btn" style="margin-top:0" href="'+esc(destination)+'" target="_blank" rel="noreferrer" aria-label="'+esc(rentalContact.text)+'">'+inner+'</a>'
+      : '<span class="rental-foot-btn" style="margin-top:0">'+inner+'</span>')
+    +'</p>'
+    +'<p class="hint" style="text-align:center">'+(destination?'Prévia clicável: abre o destino salvo.':'Informe um WhatsApp ou link para a prévia abrir o contato.')+'</p>';
+}
+function rentalEditorHtml(enabled,disabledText){
+  return '<label class="field"><span>Texto do botão</span>'
+    +'<input id="rental-text" aria-label="Texto do botão de contato" maxlength="90" value="'+esc(rentalContact.text)+'"></label>'
+    +'<div class="field-row">'
+    +'<label class="field"><span>WhatsApp de contato</span>'
+    +'<input id="rental-whatsapp" aria-label="WhatsApp de contato" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" value="'+esc(rentalContact.whatsapp)+'"></label>'
+    +'<label class="field"><span>Link de contato (opcional)</span>'
+    +'<input id="rental-url" aria-label="Link de contato" inputmode="url" placeholder="https://..." value="'+esc(rentalContact.url)+'"></label>'
+    +'</div>'
+    +'<label class="field"><span>Mensagem pronta</span>'
+    +'<textarea id="rental-message" aria-label="Mensagem pronta do botão de contato" rows="3" maxlength="240">'+esc(rentalContact.message)+'</textarea></label>'
+    +'<p class="hint">Use {loja} para entrar o nome da loja. Nesta prévia, salvar guarda neste aparelho; no sistema real, salva na loja.</p>'
+    +'<p id="rental-status" class="hint" role="status" aria-live="polite"></p>'
+    +'<div class="actions">'
+    +'<button type="button" class="btn btn-yellow btn-sm" data-act="rental-save">Salvar botão de contato</button>'
+    +'<button type="button" class="btn btn-ghost btn-sm" data-act="rental-reset">Restaurar padrão</button>'
+    +'</div>'
+    +rentalPreviewHtml(enabled,disabledText);
+}
+function rentalError(fieldId,message){
+  var status=document.getElementById('rental-status');
+  if(status){status.textContent=message;status.style.color='var(--danger)';status.style.fontWeight='700'}
+  var field=document.getElementById(fieldId);
+  if(field)field.focus();
+}
+function saveRentalContact(){
+  var textField=document.getElementById('rental-text');
+  var whatsappField=document.getElementById('rental-whatsapp');
+  var urlField=document.getElementById('rental-url');
+  var messageField=document.getElementById('rental-message');
+  if(!textField||!whatsappField||!urlField||!messageField)return;
+  var text=textField.value.trim();
+  var whatsapp=whatsappField.value.trim();
+  var url=urlField.value.trim();
+  var message=messageField.value.trim();
+  if(!text){rentalError('rental-text','Escreva o texto que aparece no botão.');return}
+  if(text.length>90){rentalError('rental-text','O texto pode ter no máximo 90 caracteres.');return}
+  if(whatsapp){
+    var digits=rentalWhatsappDigits(whatsapp);
+    if(!(digits.length===12||digits.length===13)||digits.indexOf('55')!==0){
+      rentalError('rental-whatsapp','Confira o WhatsApp com DDD, por exemplo (11) 90000-0000.');
+      return;
+    }
+  }
+  if(url){
+    try{
+      var parsed=new URL(url);
+      if(parsed.protocol!=='https:')throw new Error('https');
+    }catch(e){
+      rentalError('rental-url','O link precisa começar com https://');
+      return;
+    }
+  }
+  if(!message){rentalError('rental-message','Escreva a mensagem pronta do contato.');return}
+  if(message.length>240){rentalError('rental-message','A mensagem pode ter no máximo 240 caracteres.');return}
+  rentalContact={text:text,whatsapp:whatsapp,url:url,message:message};
+  try{window.localStorage.setItem(window.__RENTAL_STORAGE_KEY,JSON.stringify(rentalContact))}catch(e){}
+  render();
+  toast('Botão de contato salvo. A prévia já mostra o novo texto e destino.');
+}
+function resetRentalContact(){
+  rentalContact={
+    text:rentalDefaults.text,
+    whatsapp:rentalDefaults.whatsapp,
+    url:rentalDefaults.url,
+    message:rentalDefaults.message
+  };
+  try{window.localStorage.removeItem(window.__RENTAL_STORAGE_KEY)}catch(e){}
+  render();
+  toast('Botão de contato restaurado para o padrão.');
+}
+
 
 var stores=[
- {name:'Seven Drinks Delivery',owner:'Loja principal (exemplo)',plan:'Completo',monthly:14990,due:'10/01',status:'ativa',version:'v2.6.0',sub:'seven-drinks',health:'online',orders:'1.284 pedidos/mês'},
- {name:'Adega Exemplo do Bairro',owner:'Lojista Exemplo A',plan:'Essencial',monthly:9990,due:'05/01',status:'ativa',version:'v2.6.0',sub:'adega-exemplo',health:'online',orders:'642 pedidos/mês'},
+ {name:'Seven Drinks Delivery',owner:'Loja principal (exemplo)',plan:'Completo',monthly:14990,due:'10/01',status:'ativa',version:'v2.7.0',sub:'seven-drinks',health:'online',orders:'1.284 pedidos/mês'},
+ {name:'Adega Exemplo do Bairro',owner:'Lojista Exemplo A',plan:'Essencial',monthly:9990,due:'05/01',status:'ativa',version:'v2.7.0',sub:'adega-exemplo',health:'online',orders:'642 pedidos/mês'},
  {name:'Delivery Exemplo Express',owner:'Lojista Exemplo B',plan:'Essencial',monthly:9990,due:'28/12',status:'teste',version:'v2.5.0',sub:'delivery-exemplo',health:'online',orders:'teste até 28/12'},
  {name:'Tabacaria Exemplo Premium',owner:'Lojista Exemplo C',plan:'Completo',monthly:14990,due:'20/12',status:'pausada',version:'v2.5.0',sub:'tabacaria-exemplo',health:'pausada',orders:'assinatura pausada'}
 ];
@@ -471,7 +593,10 @@ function lojasHtml(){
     +'<div class="field-row"><label class="field"><span>Tolerância antes de pausar (dias)</span><input aria-label="Tolerância em dias" type="number" value="5"></label>'
     +'<label class="field"><span>Limites do plano</span><input aria-label="Limites do plano" value="500 produtos · 8 da equipe"></label></div>'
     +'<p class="hint" style="margin-top:.7rem">Checklist de implantação por loja: marca, WhatsApp, Pix, catálogo, equipe e teste de pedido. Retenção de dados configurável, sem misturar lojas.</p>'
-    +'<div class="actions"><button type="button" class="btn btn-yellow btn-sm" data-act="toast" data-id="Loja criada com subdomínio e checklist de implantação">Criar loja</button></div>');
+    +'<div class="actions"><button type="button" class="btn btn-yellow btn-sm" data-act="toast" data-id="Loja criada com subdomínio e checklist de implantação">Criar loja</button></div>')
+  +panel('Botão de contato de aluguel','chat','Botãozinho discreto no rodapé da loja pública, estilo Kyte, sem banner na frente da compra. Aqui trava/libera por plano e edita texto e contato; cada loja liga/desliga no ADM dela.',
+    rowItem('Liberado neste plano/loja','travado aqui, some da loja mesmo com o interruptor da loja ligado',tgl('rental-contact-lock',true))
+    +rentalEditorHtml(toggles['rental-contact-lock']!==false,'Botão travado neste plano/loja: ele some da loja, sem apagar texto e contato.'));
 }
 function mensalidadesHtml(){
   return '<div class="kpis">'+kpi('Receita mensal prevista',brl(49960))+kpi('Recebido no mês',brl(34970))
@@ -487,7 +612,8 @@ function mensalidadesHtml(){
 }
 function atualizacoesHtml(){
   return panel('Central de atualizações','rocket','Você manda a atualização para uma loja, um grupo ou todas. Backup antes, acompanhamento por loja e volta à versão anterior se algo der errado.',
-    rowItem('<strong>v2.6.0 · Pacote essencial completo</strong>','fidelidade, combos/promoções, entrega por bairro e motoboy, pedido agendado, Estoque Pro, clientes, equipe/auditoria, relatórios, aplicativo instalável e PDV offline','<span class="pill pill-open">Atual · 25/12/2026</span>')
+    rowItem('<strong>v2.7.0 · Botão de contato de aluguel</strong>','botãozinho discreto no rodapé da loja, estilo Kyte, com liga/desliga por loja/plano, texto e contato editáveis e prévia','<span class="pill pill-open">Atual · 25/12/2026</span>')
+    +rowItem('<strong>v2.6.0 · Pacote essencial completo</strong>','fidelidade, combos/promoções, entrega por bairro e motoboy, pedido agendado, Estoque Pro, clientes, equipe/auditoria, relatórios, aplicativo instalável e PDV offline','<span class="pill pill-gray">Anterior</span>')
     +rowItem('<strong>v2.6.1 · Correção programada</strong>','ajustes finos de desempenho do catálogo','<span class="pill pill-warn">Pronta para enviar</span>')
     +'<div class="seg" role="tablist" style="grid-template-columns:repeat(3,1fr);margin-top:.9rem">'
     +['Uma loja','Um grupo','Todas'].map(function(o,i){return '<button type="button" role="tab" aria-selected="'+(i===0)+'" data-act="toast" data-id="Destino: '+o.toLowerCase()+'">'+o+'</button>'}).join('')+'</div>'
@@ -496,7 +622,7 @@ function atualizacoesHtml(){
     +(state.releaseSent?'<p style="margin-top:.9rem;color:#047857;font-weight:700">'+esc(state.releaseSent)+'</p>':'')
     +rowItem('<strong>v2.6.0 · Pacote essencial</strong>','enviada para as lojas ativas · conferência loja por loja com backup antes','<span class="pill pill-open">Concluída</span>')
     +rowItem('<strong>v2.5.0 · Checkout em passos</strong>','passos curtos, bairro atendido, agendamento e localização opcional','<button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Rollback preserva pedidos e dados da loja">Voltar versão</button>')
-    +rowItem('Changelog da versão','o lojista vê o que mudou, em linguagem simples','<button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Changelog da v2.6.0 aberto (demonstração)">Ver changelog</button>'));
+    +rowItem('Changelog da versão','o lojista vê o que mudou, em linguagem simples','<button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Changelog da v2.7.0 aberto (demonstração)">Ver changelog</button>'));
 }
 function diagnosticoHtml(){
   return '<div class="kpis">'+kpi('Lojas online','3 de 4')+kpi('Erros recentes','1')
@@ -551,7 +677,7 @@ function implantacaoHtml(){
       +'<div class="actions"><button type="button" class="btn btn-yellow btn-sm" data-act="toast" data-id="Backup exportado sem senhas ou chaves">Exportar backup</button>'
       +'<button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Restauração conferida: pedidos preservados (demonstração)">Restaurar backup</button>'
       +'<button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Pacote do sistema para o repositório privado, sem segredos">Pacote para o GitHub</button></div>'
-      +rowItem('Prévias sincronizadas','loja, ADM e ADM maior na mesma versão do sistema, com versão e data visíveis','<span class="pill pill-open">v2.6.0 · 25/12/2026</span>'))
+      +rowItem('Prévias sincronizadas','loja, ADM e ADM maior na mesma versão do sistema, com versão e data visíveis','<span class="pill pill-open">v2.7.0 · 25/12/2026</span>'))
     +'</div>';
 }
 var TABS=[['lojas','Lojas','store'],['mensalidades','Mensalidades','wallet'],['atualizacoes','Atualizações','rocket'],['diagnostico','Diagnóstico','activity'],['chamados','Chamados e emergência','wrench'],['implantacao','Implantação e domínios','globe']];
@@ -592,7 +718,9 @@ document.addEventListener('click',function(e){
   else if(act==='pause-store'){stores[+id].status='pausada';stores[+id].health='pausada';render();toast('Assinatura pausada: cliente vê a tela de pagamento')}
   else if(act==='send-release'){state.releaseSent='Atualização enviada com backup prévio. Acompanhe loja por loja; se algo quebrar, volte a versão sem perder dados.';render();toast('Atualização enviada')}
   else if(act==='diagnose'){state.diagDone=true;render();toast('Diagnóstico concluído')}
-  else if(act==='toggle'){toggles[id]=!toggles[id];btn.setAttribute('aria-checked',toggles[id])}
+  else if(act==='toggle'){toggles[id]=!toggles[id];btn.setAttribute('aria-checked',toggles[id]);if(id==='rental-contact-lock'){render();toast(toggles[id]?'Botão liberado neste plano/loja':'Botão travado neste plano/loja')}}
+  else if(act==='rental-save'){saveRentalContact()}
+  else if(act==='rental-reset'){resetRentalContact()}
   else if(act==='toast'){toast(id)}
 });
 render();
