@@ -6,6 +6,7 @@
 <title>ADM maior — Seven Drinks (prévia demonstrativa)</title>
 <meta name="description" content="Prévia demonstrativa clicável do ADM maior: lojas, mensalidades, pausa por falta de pagamento, atualizações, diagnóstico e implantação, com dados fictícios.">
 <meta name="theme-color" content="#ffc400">
+<meta name="generator" content="Seven Drinks Delivery sistema v2.6.0 atualizado em 25/12/2026">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -266,6 +267,25 @@ img{max-width:100%}
 .age-note{margin-top:.5rem;max-width:22rem;color:var(--dim);font-size:.92rem;line-height:1.45}
 .age-btns{margin-top:1.4rem;width:100%;max-width:22rem;display:grid;gap:.7rem}
 .age-btns .btn{width:100%;padding:.95rem;font-family:"Barlow Condensed","Barlow",sans-serif;font-size:1.3rem;font-weight:700;text-transform:uppercase;border-radius:.9rem}
+.version-foot{text-align:center;color:var(--dim);font-size:.78rem;padding:1.2rem 1rem 7.5rem}
+body.adm .version-foot,body.super .version-foot{padding-bottom:2.2rem}
+.season-layer{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.season-layer i{position:absolute;top:-4vh;border-radius:99px;opacity:.85;animation:season-fall linear infinite}
+@keyframes season-fall{to{transform:translateY(112vh) rotate(340deg)}}
+.stock-pill{position:absolute;left:.55rem;bottom:.55rem;z-index:2}
+.pcard .art-btn{position:absolute;inset:0;width:100%;height:100%;padding:0;background:none;border:0;cursor:pointer}
+.wa-msg{white-space:pre-wrap;text-align:left;background:#e7f6ec;border:1px solid #bfe6cd;border-radius:1rem;padding:.9rem 1rem;font-size:.92rem;line-height:1.5;color:#123524}
+.receipt{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85rem;line-height:1.55;background:#fff;border:1px dashed var(--border);border-radius:.8rem;padding:1rem;text-align:left;white-space:pre-wrap}
+.rate-row{display:flex;gap:.35rem;justify-content:center;margin-top:.6rem}
+.rate-row button{color:#ddd6c2;padding:.3rem}
+.rate-row button.on{color:#f5b800}
+.rate-row button.on svg{fill:#f5b800}
+.detail-art{position:relative;height:16rem;border-radius:1.4rem;background:linear-gradient(180deg,#fffdf4,#f7f1de);border:1px solid var(--border);overflow:hidden}
+.detail-art svg{position:absolute;inset:0;width:100%;height:100%}
+.thumb-row{display:flex;gap:.5rem;margin-top:.6rem}
+.thumb-row button{flex:1;height:4.2rem;border-radius:.9rem;border:2px solid var(--border);background:linear-gradient(180deg,#fffdf4,#f7f1de);position:relative;overflow:hidden;padding:0}
+.thumb-row button[aria-pressed="true"]{border-color:var(--yellow2)}
+.thumb-row svg{position:absolute;inset:0;width:100%;height:100%}
 
 /* ---------------- ADM da loja e ADM maior ---------------- */
 .adm-head{position:sticky;top:0;z-index:40;background:rgba(251,250,246,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
@@ -361,8 +381,9 @@ img{max-width:100%}
 .pdv-item small{color:var(--gold);font-weight:800}
 </style>
 </head>
-<body>
-<div class="ribbon"><span class="ribbon-dot"></span><span><strong>Prévia demonstrativa</strong> · ADM maior · dados fictícios, nada aqui é pedido real</span></div><div id="app"></div>
+<body class="super">
+<div class="ribbon"><span class="ribbon-dot"></span><span><strong>Prévia demonstrativa</strong> · ADM maior · sistema v2.6.0 · atualizado em 25/12/2026 · dados fictícios, nada aqui é pedido real</span></div><div id="app"></div>
+<p class="version-foot">Seven Drinks Delivery · sistema v2.6.0 · atualizado em 25/12/2026 · prévia demonstrativa com dados fictícios</p>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 function brl(c){return 'R$ '+(c/100).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
@@ -409,10 +430,10 @@ function qrSvg(seed){
 
 
 var stores=[
- {name:'Seven Drinks Delivery',owner:'Loja principal (exemplo)',plan:'Completo',monthly:14990,due:'10/01',status:'ativa',version:'v2.4.1',sub:'seven-drinks',health:'online',orders:'1.284 pedidos/mês'},
- {name:'Adega Exemplo do Bairro',owner:'Lojista Exemplo A',plan:'Essencial',monthly:9990,due:'05/01',status:'ativa',version:'v2.4.1',sub:'adega-exemplo',health:'online',orders:'642 pedidos/mês'},
- {name:'Delivery Exemplo Express',owner:'Lojista Exemplo B',plan:'Essencial',monthly:9990,due:'28/12',status:'teste',version:'v2.4.0',sub:'delivery-exemplo',health:'online',orders:'teste até 28/12'},
- {name:'Tabacaria Exemplo Premium',owner:'Lojista Exemplo C',plan:'Completo',monthly:14990,due:'20/12',status:'pausada',version:'v2.3.2',sub:'tabacaria-exemplo',health:'pausada',orders:'assinatura pausada'}
+ {name:'Seven Drinks Delivery',owner:'Loja principal (exemplo)',plan:'Completo',monthly:14990,due:'10/01',status:'ativa',version:'v2.6.0',sub:'seven-drinks',health:'online',orders:'1.284 pedidos/mês'},
+ {name:'Adega Exemplo do Bairro',owner:'Lojista Exemplo A',plan:'Essencial',monthly:9990,due:'05/01',status:'ativa',version:'v2.6.0',sub:'adega-exemplo',health:'online',orders:'642 pedidos/mês'},
+ {name:'Delivery Exemplo Express',owner:'Lojista Exemplo B',plan:'Essencial',monthly:9990,due:'28/12',status:'teste',version:'v2.5.0',sub:'delivery-exemplo',health:'online',orders:'teste até 28/12'},
+ {name:'Tabacaria Exemplo Premium',owner:'Lojista Exemplo C',plan:'Completo',monthly:14990,due:'20/12',status:'pausada',version:'v2.5.0',sub:'tabacaria-exemplo',health:'pausada',orders:'assinatura pausada'}
 ];
 var state={support:'',diagDone:false,releaseSent:'',tab:'lojas'};
 var toggles={};
@@ -444,7 +465,12 @@ function lojasHtml(){
   }).join('')+'</div>'
   +panel('Nova loja','store','Cria o usuário do lojista, o subdomínio automático e o modelo pronto de adega para começar rápido.',
     '<div class="field-row"><label class="field"><span>Nome da loja</span><input aria-label="Nome da nova loja" placeholder="Ex.: Adega do Zé"></label>'
+    +'<label class="field"><span>Responsável</span><input aria-label="Responsável pela loja" placeholder="Nome do lojista"></label></div>'
+    +'<div class="field-row"><label class="field"><span>WhatsApp do lojista</span><input aria-label="WhatsApp do lojista" placeholder="(11) 90000-0000"></label>'
     +'<label class="field"><span>Plano</span><select aria-label="Plano"><option>Essencial · '+brl(9990)+'/mês</option><option>Completo · '+brl(14990)+'/mês</option></select></label></div>'
+    +'<div class="field-row"><label class="field"><span>Tolerância antes de pausar (dias)</span><input aria-label="Tolerância em dias" type="number" value="5"></label>'
+    +'<label class="field"><span>Limites do plano</span><input aria-label="Limites do plano" value="500 produtos · 8 da equipe"></label></div>'
+    +'<p class="hint" style="margin-top:.7rem">Checklist de implantação por loja: marca, WhatsApp, Pix, catálogo, equipe e teste de pedido. Retenção de dados configurável, sem misturar lojas.</p>'
     +'<div class="actions"><button type="button" class="btn btn-yellow btn-sm" data-act="toast" data-id="Loja criada com subdomínio e checklist de implantação">Criar loja</button></div>');
 }
 function mensalidadesHtml(){
@@ -453,18 +479,24 @@ function mensalidadesHtml(){
     +panel('Cobrança e pausa automática','wallet','Passou do vencimento e da tolerância, a loja pausa sozinha com a tela “Assinatura pausada — efetue o pagamento”, sem perder dados. Pagou e você confirmou, reativa na hora.',
       stores.map(function(s,i){return rowItem(s.name,'plano '+s.plan+' · vence '+s.due+' · '+brl(s.monthly),
         s.status==='pausada'?'<button type="button" class="btn btn-yellow btn-sm" data-act="pay" data-id="'+i+'">Confirmar pagamento</button>':statusPill(s.status))}).join('')
-      +rowItem('Cobrança automática por provedor','preparada e desligada: hoje a confirmação é manual aqui','<button type="button" class="toggle" role="switch" aria-checked="false" aria-label="Cobrança automática, desligada" disabled></button>'));
+      +rowItem('Cobrança automática por provedor','preparada e desligada: hoje a confirmação é manual aqui','<button type="button" class="toggle" role="switch" aria-checked="false" aria-label="Cobrança automática, desligada" disabled></button>'))
+    +panel('Avisos de vencimento e histórico','bell','Aviso antes de vencer, tolerância configurável e pausa automática só depois dela.',
+      rowItem('Delivery Exemplo Express','teste termina em 28/12 · converter ou encerrar','<span class="pill pill-warn">Vencendo</span>')
+      +rowItem('Adega Exemplo do Bairro','vence 05/01 · tolerância de 5 dias','<span class="pill pill-gray">No prazo</span>')
+      +rowItem('Histórico de pagamentos','dezembro: 2 mensalidades recebidas e registradas com data e valor','<button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Histórico de mensalidades aberto (demonstração)">Ver histórico</button>'));
 }
 function atualizacoesHtml(){
   return panel('Central de atualizações','rocket','Você manda a atualização para uma loja, um grupo ou todas. Backup antes, acompanhamento por loja e volta à versão anterior se algo der errado.',
-    rowItem('<strong>v2.5.0 · Melhoria do checkout</strong>','passos mais curtos e endereço com localização opcional','<span class="pill pill-warn">Pronta para enviar</span>')
+    rowItem('<strong>v2.6.0 · Pacote essencial completo</strong>','fidelidade, combos/promoções, entrega por bairro e motoboy, pedido agendado, Estoque Pro, clientes, equipe/auditoria, relatórios, aplicativo instalável e PDV offline','<span class="pill pill-open">Atual · 25/12/2026</span>')
+    +rowItem('<strong>v2.6.1 · Correção programada</strong>','ajustes finos de desempenho do catálogo','<span class="pill pill-warn">Pronta para enviar</span>')
     +'<div class="seg" role="tablist" style="grid-template-columns:repeat(3,1fr);margin-top:.9rem">'
     +['Uma loja','Um grupo','Todas'].map(function(o,i){return '<button type="button" role="tab" aria-selected="'+(i===0)+'" data-act="toast" data-id="Destino: '+o.toLowerCase()+'">'+o+'</button>'}).join('')+'</div>'
     +'<div class="actions"><button type="button" class="btn btn-yellow btn-sm" data-act="send-release">Enviar atualização</button>'
     +'<button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Agendada para 03h, horário tranquilo das lojas">Agendar para a madrugada</button></div>'
     +(state.releaseSent?'<p style="margin-top:.9rem;color:#047857;font-weight:700">'+esc(state.releaseSent)+'</p>':'')
-    +rowItem('<strong>v2.4.1 · Correção do Pix</strong>','enviada para todas · 4 de 4 lojas conferidas','<span class="pill pill-open">Concluída</span>')
-    +rowItem('<strong>v2.4.0 · Fidelidade</strong>','uma loja voltou para a v2.3.2 e depois atualizou','<button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Rollback preserva pedidos e dados da loja">Voltar versão</button>'));
+    +rowItem('<strong>v2.6.0 · Pacote essencial</strong>','enviada para as lojas ativas · conferência loja por loja com backup antes','<span class="pill pill-open">Concluída</span>')
+    +rowItem('<strong>v2.5.0 · Checkout em passos</strong>','passos curtos, bairro atendido, agendamento e localização opcional','<button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Rollback preserva pedidos e dados da loja">Voltar versão</button>')
+    +rowItem('Changelog da versão','o lojista vê o que mudou, em linguagem simples','<button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Changelog da v2.6.0 aberto (demonstração)">Ver changelog</button>'));
 }
 function diagnosticoHtml(){
   return '<div class="kpis">'+kpi('Lojas online','3 de 4')+kpi('Erros recentes','1')
@@ -473,8 +505,24 @@ function diagnosticoHtml(){
       stores.map(function(s){return rowItem(s.name,'versão '+s.version+' · '+s.orders,
         s.health==='online'?'<span class="pill pill-open"><span class="pill-dot"></span>Online</span>':'<span class="pill pill-closed">Pausada</span>')}).join('')
       +'<div class="actions"><button type="button" class="btn btn-yellow btn-sm" data-act="diagnose">Diagnosticar agora</button></div>'
+      +rowItem('Erros traduzidos','“foto grande demais no cadastro” em vez de código de erro','<span class="pill pill-gray">linguagem simples</span>')
+      +rowItem('Correções automáticas seguras','reiniciar serviço travado, limpar fila presa, voltar versão, restaurar backup — com limite e registro',tgl('auto-fix',true))
       +(state.diagDone?'<div class="addr-box"><small>Resultado do diagnóstico</small>'
         +'<p style="line-height:1.55">3 lojas saudáveis. <strong>Tabacaria Exemplo Premium</strong> está pausada por assinatura, não é erro técnico. Nenhuma fila presa, nenhum erro de banco. Correção automática só no que é seguro: reiniciar serviço travado, limpar fila, voltar versão e restaurar backup recente — sempre com registro.</p></div>':''));
+}
+function chamadosHtml(){
+  return '<div class="cols">'
+    +panel('Chamados e correções','wrench','Erro relatado por uma loja vira chamado; a correção vai só para ela primeiro, valida e depois libera para todas.',
+      rowItem('Chamado #12 · Adega Exemplo','foto do produto demorando para subir · causa provável: imagem muito grande','<span class="pill pill-warn">Em correção</span>')
+      +rowItem('Chamado #11 · Seven Drinks','cupom não aplicava no agendamento · corrigido na v2.6.0','<span class="pill pill-open">Resolvido</span>')
+      +'<div class="actions"><button type="button" class="btn btn-yellow btn-sm" data-act="toast" data-id="Novo chamado registrado com diagnóstico anexado">Novo chamado</button>'
+      +'<button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Correção enviada só para a loja do chamado, para validar">Enviar correção para 1 loja</button></div>')
+    +panel('Emergência e sessões','shield','Pausar na hora, com registro. Sessões e ações sensíveis ficam na auditoria.',
+      rowItem('Pausar uma loja agora','tela de pausa imediata, sem apagar dados','<button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Loja pausada em emergência e registrado">Pausar loja</button>')
+      +rowItem('Pausar envio de atualizações','segura a fila até você liberar','<button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Envios de atualização pausados">Pausar envios</button>')
+      +rowItem('Sessões ativas','dono do sistema · lojistas · equipe, com último acesso','<button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Sessões e auditoria abertas (demonstração)">Ver sessões</button>')
+      +rowItem('Auditoria do ADM maior','suporte, pausa, reativação, atualização e diagnóstico registrados',''))
+    +'</div>';
 }
 function implantacaoHtml(){
   var items=[
@@ -486,6 +534,7 @@ function implantacaoHtml(){
    ['Banco de dados separado por loja','sem misturar dados entre clientes',false],
    ['Certificado de segurança automático','cadeado no navegador para loja e subdomínios',false],
    ['Backup automático diário','com teste de restauração',false],
+   ['E-mail do sistema','avisos de vencimento e recuperação de acesso',false],
    ['WhatsApp oficial e Pix automático','quando decidir, com conta oficial e provedor',false]
   ];
   return '<div class="cols">'
@@ -500,11 +549,13 @@ function implantacaoHtml(){
       +'<h3 style="margin-top:1.2rem">'+ic('download',19)+' Backup e restauração</h3>'
       +'<p class="hint">Backup completo por loja e das configurações, sem senhas nem segredos. Restaurar não apaga pedidos.</p>'
       +'<div class="actions"><button type="button" class="btn btn-yellow btn-sm" data-act="toast" data-id="Backup exportado sem senhas ou chaves">Exportar backup</button>'
-      +'<button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Pacote do sistema para o repositório privado, sem segredos">Pacote para o GitHub</button></div>')
+      +'<button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Restauração conferida: pedidos preservados (demonstração)">Restaurar backup</button>'
+      +'<button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Pacote do sistema para o repositório privado, sem segredos">Pacote para o GitHub</button></div>'
+      +rowItem('Prévias sincronizadas','loja, ADM e ADM maior na mesma versão do sistema, com versão e data visíveis','<span class="pill pill-open">v2.6.0 · 25/12/2026</span>'))
     +'</div>';
 }
-var TABS=[['lojas','Lojas','store'],['mensalidades','Mensalidades','wallet'],['atualizacoes','Atualizações','rocket'],['diagnostico','Diagnóstico','activity'],['implantacao','Implantação e domínios','globe']];
-var TAB_HTML={lojas:lojasHtml,mensalidades:mensalidadesHtml,atualizacoes:atualizacoesHtml,diagnostico:diagnosticoHtml,implantacao:implantacaoHtml};
+var TABS=[['lojas','Lojas','store'],['mensalidades','Mensalidades','wallet'],['atualizacoes','Atualizações','rocket'],['diagnostico','Diagnóstico','activity'],['chamados','Chamados e emergência','wrench'],['implantacao','Implantação e domínios','globe']];
+var TAB_HTML={lojas:lojasHtml,mensalidades:mensalidadesHtml,atualizacoes:atualizacoesHtml,diagnostico:diagnosticoHtml,chamados:chamadosHtml,implantacao:implantacaoHtml};
 function render(){
   var active=stores.filter(function(s){return s.status==='ativa'}).length;
   var trial=stores.filter(function(s){return s.status==='teste'}).length;
